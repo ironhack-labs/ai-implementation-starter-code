@@ -109,6 +109,12 @@ textarea {
   resize: vertical;
 }
 
+.error {
+  color: #ff6b6b;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
 /* Title input with the "Generate with AI" button on its right */
 .title-row {
   display: flex;
@@ -150,6 +156,11 @@ button {
 
 button:hover {
   background-color: #42a5f5;
+}
+
+button:disabled {
+  background-color: #404040;
+  cursor: not-allowed;
 }
 
 /* ===== Recipe list ===== */

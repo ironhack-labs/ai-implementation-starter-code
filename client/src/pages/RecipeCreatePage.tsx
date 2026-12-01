@@ -4,7 +4,9 @@ import api from "../services/config.services.ts";
 import type { Recipe } from "../types/recipe.ts";
 
 function RecipeCreatePage() {
+
   const navigate = useNavigate();
+
   const [form, setForm] = useState<Recipe>({
     title: "",
     instructions: "",
@@ -15,8 +17,18 @@ function RecipeCreatePage() {
     isGlutenFree: false,
   });
 
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
   const handleGenerateWithAI = () => {
+    setErrorMessage("");
+    setIsGenerating(true);
+
     // TODO: call the server to generate the recipe details with AI
+
+    // The request is finished, whatever the result
+    setIsGenerating(false);
+
   };
 
   const handleSubmit = async () => {
@@ -39,13 +51,16 @@ function RecipeCreatePage() {
               type="text"
               name="title"
               value={form.title}
+              maxLength={100}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
             />
-            <button type="button" onClick={handleGenerateWithAI}>
-              Generate with AI
+            <button type="button" onClick={handleGenerateWithAI} disabled={!form.title || isGenerating}>
+              {isGenerating ? "Generating..." : "Generate with AI"}
             </button>
           </div>
         </div>
+
+        {errorMessage && <p className="error">Error: {errorMessage}</p>}
 
         <div>
           <label>Instructions</label>
