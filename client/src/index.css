@@ -1,0 +1,193 @@
+/* ===== Base ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  color-scheme: light dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #f5f5f5;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ===== Navbar ===== */
+
+nav {
+  background-color: #2d2d2d;
+  border-bottom: 1px solid #404040;
+  padding: 1rem 2rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+nav a {
+  color: #e0e0e0;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #64b5f6;
+}
+
+/* ===== Cards (forms and recipe details) ===== */
+
+form,
+.recipe-details {
+  background: #2d2d2d;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== Forms ===== */
+
+form div {
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #404040;
+  border-radius: 4px;
+  font: inherit;
+  background-color: #3d3d3d;
+  color: #e0e0e0;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: #64b5f6;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Title input with the "Generate with AI" button on its right */
+.title-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+form .title-row {
+  margin-bottom: 0;
+}
+
+/* Checkbox next to its label */
+form div:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+input[type="checkbox"] {
+  accent-color: #64b5f6;
+}
+
+input[type="checkbox"] + label {
+  margin-bottom: 0;
+  font-weight: normal;
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background-color: #64b5f6;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #42a5f5;
+}
+
+/* ===== Recipe list ===== */
+
+.recipe-list {
+  list-style: none;
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.recipe-list a {
+  display: block;
+  padding: 1.25rem;
+  text-align: center;
+  font-weight: 500;
+  text-decoration: none;
+  color: #64b5f6;
+  background: #2d2d2d;
+  border: 1px solid #404040;
+  border-radius: 6px;
+}
+
+.recipe-list a:hover {
+  background-color: #3d3d3d;
+}
+
+/* ===== Recipe details ===== */
+
+/* Each property (servings, ingredients...) is a section separated by a line */
+.recipe-details section {
+  padding: 1.25rem 0;
+  border-top: 1px solid #404040;
+}
+
+/* Keeps the line breaks of multi-line text (ingredients, instructions) */
+.multiline {
+  white-space: pre-line;
+}
